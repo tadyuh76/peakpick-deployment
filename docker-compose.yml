@@ -292,9 +292,10 @@ services:
   frontend:
     build:
       context: ../peakpick-frontend
+      args:
+        VITE_API_BASE_URL: ${PUBLIC_API_BASE_URL:-http://localhost:8000}
     environment:
       VITE_API_BASE_URL: ${PUBLIC_API_BASE_URL:-http://localhost:8000}
-      VITE_ALLOWED_HOSTS: ${PUBLIC_DOMAIN:-localhost}
     ports:
       - "127.0.0.1:5173:5173"
     depends_on:
