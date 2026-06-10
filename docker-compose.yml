@@ -259,7 +259,7 @@ services:
       context: ../peakpick-api-gateway
     environment:
       SERVICE_NAME: api-gateway
-      CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173,http://localhost,https://localhost}
       PEAKPICK_AUTH_SECRET: ${PEAKPICK_AUTH_SECRET:-peakpick-demo-secret}
       IDENTITY_SERVICE_URL: http://identity-service:8008
       CATALOG_SERVICE_URL: http://catalog-service:8001
@@ -293,11 +293,28 @@ services:
     build:
       context: ../peakpick-frontend
     environment:
-      VITE_API_BASE_URL: http://localhost:8000
+      VITE_API_BASE_URL: ${PUBLIC_API_BASE_URL:-http://localhost:8000}
     ports:
       - "5173:5173"
     depends_on:
       api-gateway:
+        condition: service_started
+
+  caddy:
+    image: caddy:2-alpine
+    environment:
+      PUBLIC_DOMAIN: ${PUBLIC_DOMAIN:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      api-gateway:
+        condition: service_started
+      frontend:
         condition: service_started
 
 volumes:
@@ -309,3 +326,5 @@ volumes:
   inventory_db_data:
   notification_db_data:
   analytics_db_data:
+  caddy_data:
+  caddy_config:

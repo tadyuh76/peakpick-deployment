@@ -1,0 +1,8 @@
+{$PUBLIC_DOMAIN:localhost} {
+    encode gzip
+
+    @api path /health /health/* /routes /identity/* /catalog/* /orders/* /slots/* /store/* /inventory/* /notifications/* /analytics/*
+    reverse_proxy @api api-gateway:8000
+
+    reverse_proxy frontend:5173
+}

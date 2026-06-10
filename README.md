@@ -23,6 +23,24 @@ Run from this repo:
 docker compose up --build
 ```
 
+Free domain option:
+
+`sslip.io` and `nip.io` map a hostname with an embedded IP address back to that IP. For example, if the server IP is `203.0.113.10`, use:
+
+```env
+PUBLIC_DOMAIN=peakpick-203-0-113-10.sslip.io
+PUBLIC_API_BASE_URL=https://peakpick-203-0-113-10.sslip.io
+CORS_ORIGINS=https://peakpick-203-0-113-10.sslip.io
+```
+
+Then run:
+
+```bash
+docker compose up -d --build caddy frontend api-gateway
+```
+
+Caddy listens on ports `80` and `443`, proxies API paths to the API Gateway, and proxies the rest to the frontend.
+
 Useful URLs:
 
 | Component | URL |
