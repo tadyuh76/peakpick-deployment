@@ -36,10 +36,11 @@ CORS_ORIGINS=https://peakpick-203-0-113-10.sslip.io
 Then run:
 
 ```bash
-docker compose up -d --build caddy frontend api-gateway
+docker compose --profile caddy up -d --build caddy frontend api-gateway
 ```
 
 Caddy listens on ports `80` and `443`, proxies API paths to the API Gateway, and proxies the rest to the frontend.
+If the server already has Nginx on `80` and `443`, do not enable the Caddy profile. Use Nginx as the public reverse proxy instead.
 
 Useful URLs:
 
