@@ -62,7 +62,7 @@ URL local:
 
 ## Free Domain
 
-Có thể dùng `sslip.io` cho domain miễn phí không cần tài khoản. Nếu IP server là `103.90.225.235`, domain có thể là:
+Có thể dùng domain thật `peakpick.tech` hoặc dùng `sslip.io` khi chưa mua domain. Nếu IP server là `103.90.225.235`, domain tạm có thể là:
 
 ```text
 peakpick-103-90-225-235.sslip.io
@@ -72,9 +72,9 @@ File `.env.production` ví dụ:
 
 ```env
 PEAKPICK_AUTH_SECRET=replace-with-long-random-secret
-PUBLIC_DOMAIN=peakpick-103-90-225-235.sslip.io
-PUBLIC_API_BASE_URL=https://peakpick-103-90-225-235.sslip.io
-CORS_ORIGINS=https://peakpick-103-90-225-235.sslip.io
+PUBLIC_DOMAIN=peakpick.tech,www.peakpick.tech
+PUBLIC_API_BASE_URL=https://peakpick.tech
+CORS_ORIGINS=https://peakpick.tech,https://www.peakpick.tech
 ```
 
 Nếu server chưa có reverse proxy:
@@ -104,5 +104,5 @@ docker compose --env-file .env.production up -d --build
 App đang live tại:
 
 ```text
-https://peakpick-103-90-225-235.sslip.io
+https://peakpick.tech
 ```
